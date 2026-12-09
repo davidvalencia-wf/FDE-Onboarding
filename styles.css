@@ -1,0 +1,246 @@
+/* General styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: #222222;
+  margin: 0;
+}
+
+h1 {
+  font-size: 42px;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 22px;
+}
+
+/* Header and navigation */
+header {
+  background-color: #202a30;
+  color: #ffffff;
+  padding: 10px 0;
+}
+
+header .container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  background-image: url("images/logo.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 250px;
+  height: 120px;
+  text-indent: -9999px;
+  overflow: hidden;
+}
+
+nav {
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  color: #ffffff;
+  margin-right: 24px;
+  text-decoration: underline;
+}
+
+nav a:hover {
+  color: #ffdc85;
+}
+
+/* Main sections */
+section {
+  margin: 35px 0;
+}
+
+.hero {
+  background-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.9)),
+    url("images/main.webp");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  height: 550px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 60px;
+  color: #ffffff;
+}
+
+.hero-content {
+  width: 45%;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.about {
+  background-color: #f4f4f4;
+  padding: 25px;
+}
+
+/* Before and After Slider */
+.comparison-container {
+  position: relative;
+  width: 500px;
+  aspect-ratio: 834 / 941;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.before-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.after-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: inset(0 50% 0 0);
+}
+
+#comparison-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 100%;
+  background-color: white;
+}
+
+.before-label {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: #222222;
+  color: white;
+  padding: 8px 15px;
+}
+
+.after-label {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: #222222;
+  color: white;
+  padding: 8px 15px;
+}
+
+#comparison-slider {
+  width: 500px;
+  display: block;
+  margin: 20px auto;
+  cursor: pointer;
+}
+
+/* Contact form */
+form {
+  max-width: 550px;
+}
+
+.form-control {
+  border: 1px solid #767676;
+}
+
+#form-status {
+  margin-top: 15px;
+  color: #14532d;
+}
+
+/* Random Game */
+#random-game {
+  background-color: #f4f4f4;
+  padding: 40px;
+}
+
+.game-image {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+}
+
+#game-name {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+#game-status {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* Footer */
+footer {
+  background-color: #202a30;
+  color: #ffffff;
+  padding: 20px 0;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Accessibility */
+.skip-link {
+  position: absolute;
+  left: 10px;
+  top: -80px;
+  background-color: #ffffff;
+  color: #222222;
+  padding: 10px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+main:focus {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
+
+nav a:focus {
+  outline-color: #ffdc85;
+}
