@@ -67,9 +67,7 @@ section {
 }
 
 .hero {
-  background-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.9)),
-    url("images/main.webp");
-
+  background-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.9)), url("images/main-autowebp-1536x864.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -80,6 +78,17 @@ section {
   justify-content: flex-end;
   padding: 60px;
   color: #ffffff;
+}
+@media (width < 1200px) {
+  .hero {
+    background-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.9)), url("images/main-autowebp-1280x720.webp");
+  }
+}
+
+@media (width < 768px) {
+  .hero {
+    background-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.9)), url("images/main-autowebp-640x360.webp");
+  }
 }
 
 .hero-content {

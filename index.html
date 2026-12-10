@@ -17,12 +17,29 @@
   />
 
   <link rel="stylesheet" href="styles.css" />
-    <link
-      rel="preload"
-      as="image"
-      href="images/main.webp"
-      fetchpriority="high"
-    />
+  <link
+  rel="preload"
+  as="image"
+  href="images/main-autowebp-640x360.webp"
+  media="(width < 768px)"
+  fetchpriority="high"
+/>
+
+<link
+  rel="preload"
+  as="image"
+  href="images/main-autowebp-1280x720.webp"
+  media="(768px <= width < 1200px)"
+  fetchpriority="high"
+/>
+
+<link
+  rel="preload"
+  as="image"
+  href="images/main-autowebp-1536x864.webp"
+  media="(width >= 1200px)"
+  fetchpriority="high"
+/>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -63,12 +80,31 @@
             <article class="card h-100">
               <div class="image-placeholder">
                 <img
-                width="634"
-                height="356.81"
-                  class="img-fluid"
-                  src="images/restore-cabinet.webp"
-                  alt="Person restoring an Arcade cabinet"
-                />
+  class="img-fluid"
+  src="images/restore-cabinet-autowebp-full.webp"
+  srcset="
+    images/restore-cabinet-autowebp-320x180.webp 320w,
+    images/restore-cabinet-autowebp-480x270.webp 480w,
+    images/restore-cabinet-autowebp-640x360.webp 640w,
+    images/restore-cabinet-autowebp-768x432.webp 768w,
+    images/restore-cabinet-autowebp-1024x576.webp 1024w,
+    images/restore-cabinet-autowebp-1280x720.webp 1280w,
+    images/restore-cabinet-autowebp-1536x864.webp 1536w
+  "
+  sizes="
+    (min-width: 1400px) 634px,
+    (min-width: 1200px) 544px,
+    (min-width: 992px) 454px,
+    (min-width: 768px) 334px,
+    (min-width: 576px) 244px,
+    50vw
+  "
+  width="768"
+  height="432"
+  alt="Person restoring an arcade cabinet"
+  loading="lazy"
+  decoding="async"
+/>
               </div>
               <div class="card-body">
                 <h3 class="card-title">Cabinet repair</h3>
@@ -83,12 +119,31 @@
             <article class="card h-100">
               <div class="image-placeholder">
                 <img
-                width="634"
-                height="356.81"
-                  class="img-fluid"
-                  src="images/full-restore.webp"
-                  alt="Person painting an Arcade Cabinet"
-                />
+  class="img-fluid"
+  src="images/full-restore-autowebp-full.webp"
+  srcset="
+    images/full-restore-autowebp-320x180.webp 320w,
+    images/full-restore-autowebp-480x270.webp 480w,
+    images/full-restore-autowebp-640x360.webp 640w,
+    images/full-restore-autowebp-768x432.webp 768w,
+    images/full-restore-autowebp-1024x576.webp 1024w,
+    images/full-restore-autowebp-1280x720.webp 1280w,
+    images/full-restore-autowebp-1536x864.webp 1536w
+  "
+  sizes="
+    (min-width: 1400px) 634px,
+    (min-width: 1200px) 544px,
+    (min-width: 992px) 454px,
+    (min-width: 768px) 334px,
+    (min-width: 576px) 244px,
+    50vw
+  "
+  width="768"
+  height="432"
+  alt="Person painting an arcade cabinet"
+  loading="lazy"
+  decoding="async"
+/>
               </div>
               <div class="card-body">
                 <h3 class="card-title">Full restoration</h3>
@@ -107,10 +162,31 @@
           <div class="col-5">
             <div class="image-placeholder">
               <img
-                class="img-fluid"
-                src="images/arcade-cabinet-workshop.webp"
-                alt="Arcade Cabinet in a Workshop"
-              />
+              class="img-fluid"
+              src="images/arcade-cabinet-workshop-autowebp-full.webp"
+              srcset="
+                images/arcade-cabinet-workshop-autowebp-320x180.webp 320w,
+                images/arcade-cabinet-workshop-autowebp-480x270.webp 480w,
+                images/arcade-cabinet-workshop-autowebp-640x360.webp 640w,
+                images/arcade-cabinet-workshop-autowebp-768x432.webp 768w,
+                images/arcade-cabinet-workshop-autowebp-1024x576.webp 1024w,
+                images/arcade-cabinet-workshop-autowebp-1280x720.webp 1280w,
+                images/arcade-cabinet-workshop-autowebp-1536x864.webp 1536w
+              "
+              sizes="
+                (min-width: 1400px) 526px,
+                (min-width: 1200px) 451px,
+                (min-width: 992px) 376px,
+                (min-width: 768px) 276px,
+                (min-width: 576px) 201px,
+                42vw
+              "
+              width="768"
+              height="432"
+              alt="Arcade cabinet in a workshop"
+              loading="lazy"
+              decoding="async"
+            />
             </div>
           </div>
           <div class="col-7">
@@ -137,23 +213,41 @@
         </p>
         <div class="comparison-container">
           <img
-            src="images/before.webp"
-            alt="Damaged arcade cabinet before restoration"
-            class="before-image"
-            width="834"
-            height="941"
-            loading="lazy"
-          />
+  src="images/before-autowebp-full.webp"
+  srcset="
+    images/before-autowebp-320x361.webp 320w,
+    images/before-autowebp-480x542.webp 480w,
+    images/before-autowebp-640x722.webp 640w,
+    images/before-autowebp-768x867.webp 768w,
+    images/before-autowebp-full.webp 834w
+  "
+  sizes="(max-width: 600px) 100vw, 600px"
+  alt="Damaged arcade cabinet before restoration"
+  class="before-image"
+  width="834"
+  height="941"
+  loading="lazy"
+  decoding="async"
+/>
 
-          <img
-            src="images/after.webp"
-            alt="Fully restored arcade cabinet"
-            class="after-image"
-            id="after-image"
-            width="834"
-            height="941"
-            loading="lazy"
-          />
+<img
+src="images/after-autowebp-full.webp"
+srcset="
+  images/after-autowebp-320x361.webp 320w,
+  images/after-autowebp-480x542.webp 480w,
+  images/after-autowebp-640x722.webp 640w,
+  images/after-autowebp-768x867.webp 768w,
+  images/after-autowebp-full.webp 834w
+"
+sizes="(max-width: 600px) 100vw, 600px"
+alt="Fully restored arcade cabinet"
+class="after-image"
+id="after-image"
+width="834"
+height="941"
+loading="lazy"
+decoding="async"
+/>
 
           <div id="comparison-line" aria-hidden="true"></div>
 
