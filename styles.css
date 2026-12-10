@@ -1,4 +1,8 @@
 /* General styles */
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background-color: #ffffff;
@@ -6,18 +10,23 @@ body {
   margin: 0;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 h1 {
-  font-size: 42px;
+  font-size: clamp(28px, 4vw, 42px);
   font-weight: bold;
 }
 
 h2 {
-  font-size: 28px;
+  font-size: clamp(24px, 3vw, 28px);
   margin-bottom: 20px;
 }
 
 h3 {
-  font-size: 22px;
+  font-size: clamp(18px, 2.5vw, 22px);
 }
 
 /* Header and navigation */
@@ -33,6 +42,7 @@ header .container {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
 }
 
 .logo {
@@ -41,19 +51,22 @@ header .container {
   background-repeat: no-repeat;
   background-position: center;
   width: 250px;
+  max-width: 100%;
   height: 120px;
   text-indent: -9999px;
   overflow: hidden;
 }
 
 nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
   padding: 0;
   margin: 0;
 }
 
 nav a {
   color: #ffffff;
-  margin-right: 24px;
   text-decoration: underline;
 }
 
@@ -66,29 +79,26 @@ section {
   margin: 35px 0;
 }
 
+/* Hero */
 .hero {
-  background-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.9)), url("images/main-autowebp-1536x864.webp");
+  background-image:
+    linear-gradient(
+      to right,
+      transparent,
+      rgba(0, 0, 0, 0.9)
+    ),
+    url("images/main-autowebp-1536x864.webp");
+
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 
-  height: 550px;
+  min-height: 550px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 60px;
+  padding: clamp(24px, 5vw, 60px);
   color: #ffffff;
-}
-@media (width < 1200px) {
-  .hero {
-    background-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.9)), url("images/main-autowebp-1280x720.webp");
-  }
-}
-
-@media (width < 768px) {
-  .hero {
-    background-image: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.9)), url("images/main-autowebp-640x360.webp");
-  }
 }
 
 .hero-content {
@@ -96,16 +106,17 @@ section {
 }
 
 .hero h1 {
-  font-size: 48px;
+  font-size: clamp(28px, 4vw, 48px);
   font-weight: bold;
   margin-bottom: 20px;
 }
 
 .hero p {
-  font-size: 20px;
+  font-size: clamp(16px, 2vw, 20px);
   margin-bottom: 30px;
 }
 
+/* Image placeholders */
 .image-placeholder {
   display: flex;
   align-items: center;
@@ -113,6 +124,12 @@ section {
   text-align: center;
 }
 
+.image-placeholder img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* About section */
 .about {
   background-color: #f4f4f4;
   padding: 25px;
@@ -121,7 +138,8 @@ section {
 /* Before and After Slider */
 .comparison-container {
   position: relative;
-  width: 500px;
+  width: 100%;
+  max-width: 500px;
   aspect-ratio: 834 / 941;
   margin: 0 auto;
   overflow: hidden;
@@ -151,6 +169,7 @@ section {
   width: 3px;
   height: 100%;
   background-color: white;
+  pointer-events: none;
 }
 
 .before-label {
@@ -172,7 +191,8 @@ section {
 }
 
 #comparison-slider {
-  width: 500px;
+  width: 100%;
+  max-width: 500px;
   display: block;
   margin: 20px auto;
   cursor: pointer;
@@ -180,6 +200,7 @@ section {
 
 /* Contact form */
 form {
+  width: 100%;
   max-width: 550px;
 }
 
@@ -195,17 +216,17 @@ form {
 /* Random Game */
 #random-game {
   background-color: #f4f4f4;
-  padding: 40px;
+  padding: clamp(20px, 4vw, 40px);
 }
 
 .game-image {
   width: 100%;
-  height: 340px;
+  height: clamp(200px, 35vw, 340px);
   object-fit: cover;
 }
 
 #game-name {
-  font-size: 28px;
+  font-size: clamp(20px, 3vw, 28px);
   margin-bottom: 20px;
 }
 
@@ -227,20 +248,6 @@ footer p {
 }
 
 /* Accessibility */
-.skip-link {
-  position: absolute;
-  left: 10px;
-  top: -80px;
-  background-color: #ffffff;
-  color: #222222;
-  padding: 10px;
-  z-index: 10;
-}
-
-.skip-link:focus {
-  top: 10px;
-}
-
 a:focus,
 button:focus,
 input:focus,
@@ -252,4 +259,187 @@ main:focus {
 
 nav a:focus {
   outline-color: #ffdc85;
+}
+
+/* Under 1200 */
+@media (width < 1200px) {
+  .hero {
+    background-image:
+      linear-gradient(
+        to right,
+        transparent,
+        rgba(0, 0, 0, 0.9)
+      ),
+      url("images/main-autowebp-1280x720.webp");
+  }
+
+  .hero-content {
+    width: 55%;
+  }
+}
+
+/* Under 992 */
+@media (width < 992px) {
+  header .container {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: 500px;
+  }
+
+  .hero-content {
+    width: 60%;
+  }
+
+  .logo {
+    width: 220px;
+    height: 100px;
+  }
+}
+
+/* Under 768 */
+@media (width < 768px) {
+  /* Header */
+  header .container {
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .logo {
+    width: 200px;
+    height: 90px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  /* Main sections */
+  section {
+    margin: 25px 0;
+  }
+
+  /* Hero */
+  .hero {
+    background-image:
+      linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 0, 0, 0.95)
+      ),
+      url("images/main-autowebp-640x360.webp");
+
+    min-height: 450px;
+    align-items: flex-end;
+    justify-content: center;
+    background-position: center;
+    padding: 24px;
+  }
+
+  .hero-content {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero h1 {
+    margin-bottom: 15px;
+  }
+
+  .hero p {
+    margin-bottom: 20px;
+  }
+
+  /* About */
+  .about {
+    padding: 20px;
+  }
+
+  /* Before and after slider */
+  .before-label,
+  .after-label {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  /* Contact form */
+  form {
+    max-width: 100%;
+  }
+
+  /* Random Game */
+  #random-game {
+    padding: 20px;
+  }
+}
+
+/* Under 576px */
+@media (width < 576px) {
+  /* Header */
+  .logo {
+    width: 180px;
+    height: 80px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 400px;
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  /* About */
+  .about {
+    padding: 15px;
+  }
+
+  /* Before and after slider */
+  .before-label,
+  .after-label {
+    top: 8px;
+  }
+
+  .before-label {
+    right: 8px;
+  }
+
+  .after-label {
+    left: 8px;
+  }
+
+  /* Random Game */
+  #random-game {
+    padding: 15px;
+  }
+
+  .game-image {
+    height: 200px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 20px 15px;
+    font-size: 14px;
+  }
 }
